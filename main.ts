@@ -76,6 +76,11 @@ function main(): void {
   if (roundTrip !== CALL) {
     guardFail("read-back does not match the pinned call");
   }
+  // Extra verification: the file's byte length must equal the call's,
+  // so no trailing newline or encoding surprise can hide in the output.
+  if (Buffer.byteLength(roundTrip, "utf8") !== Buffer.byteLength(CALL, "utf8")) {
+    guardFail("read-back byte length does not match the pinned call");
+  }
 
   console.log(`wrote ${target} (${CALL.length} chars)`);
 }
