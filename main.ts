@@ -33,6 +33,12 @@ function checkCall(text: string): void {
   if (text.trim().length === 0) {
     guardFail("text is only whitespace");
   }
+  if (text !== text.trim()) {
+    guardFail("leading or trailing whitespace");
+  }
+  if (/  /.test(text)) {
+    guardFail("double space inside the call");
+  }
 
   // Single-sentence shape: one trailing full stop, no sentence ends inside.
   const trimmed = text.trim();
